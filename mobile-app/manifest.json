@@ -1,0 +1,17 @@
+{
+  "name": "Mulin OA",
+  "appid": "__UNI__MULINOA",
+  "description": "Mulin OA mobile client",
+  "versionName": "0.0.1",
+  "versionCode": "1",
+  "transformPx": false,
+  "app-plus": {
+    "usingComponents": true
+  },
+  "mp-weixin": {
+    "appid": "",
+    "setting": {
+      "urlCheck": false
+    }
+  }
+}

@@ -1,0 +1,8 @@
+spring:
+  datasource:
+    username: root
+    password: root123456
+
+mulin:
+  security:
+    jwt-secret: replace-with-real-secret

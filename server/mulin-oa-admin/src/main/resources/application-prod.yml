@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:change_me}
+  data:
+    redis:
+      host: ${REDIS_HOST:redis}
+      port: ${REDIS_PORT:6379}
+
+mulin:
+  security:
+    jwt-secret: ${JWT_SECRET:change_me}

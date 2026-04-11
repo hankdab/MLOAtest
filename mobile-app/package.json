@@ -1,0 +1,8 @@
+{
+  "name": "mulin-oa-mobile",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "dev:h5": "echo 'Use HBuilderX or uni-app CLI to run the mobile project.'"
+  }
+}
