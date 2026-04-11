@@ -80,6 +80,8 @@ npm run dev -- --host 0.0.0.0
 - `docs/page-module-list.md`
 - `docs/api-list.md`
 - `docs/ui-style-guide.md`
+- `docs/deployment-guide.md`
+- `docs/release-notes-v0.1.0.md`
 
 ## 推送到 GitHub
 
