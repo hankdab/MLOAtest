@@ -18,6 +18,7 @@
 - `mobile-app/`：uni-app 移动端与小程序骨架
 - `db/`：数据库初始化脚本
 - `docs/`：需求、架构、接口、页面与 UI 规范文档
+- `deploy/`：生产环境示例配置
 - `docker-compose.yml`：本地 MySQL / Redis / MinIO 启动编排
 
 ## 本地环境
@@ -82,6 +83,13 @@ npm run dev -- --host 0.0.0.0
 - `docs/ui-style-guide.md`
 - `docs/deployment-guide.md`
 - `docs/release-notes-v0.1.0.md`
+
+## 发布辅助文件
+
+- `.env.example`
+- `deploy/nginx/mulin-oa.conf`
+- `deploy/systemd/mulin-oa-backend.service`
+- `web-admin/.env.production.example`
 
 ## 推送到 GitHub
 

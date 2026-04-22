@@ -1,0 +1,20 @@
+[Unit]
+Description=Mulin OA Backend
+After=network.target docker.service
+Requires=docker.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/mulin-oa/server/mulin-oa-admin
+Environment=DB_USERNAME=root
+Environment=DB_PASSWORD=change_me
+Environment=REDIS_HOST=127.0.0.1
+Environment=REDIS_PORT=6379
+Environment=JWT_SECRET=replace_with_a_strong_secret
+ExecStart=/usr/bin/java -jar /opt/mulin-oa/server/mulin-oa-admin/target/mulin-oa-admin-0.0.1-SNAPSHOT.jar --spring.profiles.active=prod
+Restart=always
+RestartSec=5
+SuccessExitStatus=143
+
+[Install]
+WantedBy=multi-user.target

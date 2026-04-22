@@ -147,6 +147,7 @@ mvn -DskipTests clean package
 当前生产配置来源：
 
 - `server/mulin-oa-admin/src/main/resources/application-prod.yml`
+- 仓库示例环境文件：`.env.example`
 
 ### 9.3 启动方式
 
@@ -180,6 +181,10 @@ RestartSec=5
 WantedBy=multi-user.target
 ```
 
+仓库内也已提供现成示例文件：
+
+- `deploy/systemd/mulin-oa-backend.service`
+
 生效命令：
 
 ```bash
@@ -198,6 +203,10 @@ cd /opt/mulin-oa/web-admin
 npm install
 npm run build
 ```
+
+如需在前端构建时指定正式接口地址，可先复制并修改：
+
+- `web-admin/.env.production.example`
 
 打包结果目录：
 
@@ -244,6 +253,10 @@ server {
     }
 }
 ```
+
+仓库内也已提供现成示例文件：
+
+- `deploy/nginx/mulin-oa.conf`
 
 启用配置后执行：
 
@@ -294,7 +307,21 @@ sudo certbot --nginx -d oa.example.com
 - 服务器时区为 `Asia/Shanghai`
 - 自动备份策略已配置
 
-## 15. 常见问题
+## 15. 建议发布流程
+
+建议按以下顺序执行：
+
+1. 从 GitHub 拉取最新代码到服务器
+2. 根据 `.env.example` 准备生产环境变量
+3. 通过 `docker compose up -d` 启动 MySQL、Redis、MinIO
+4. 执行后端 `mvn -DskipTests clean package`
+5. 执行前端 `npm install && npm run build`
+6. 将前端 `dist` 发布到 Nginx 站点目录
+7. 启用 `deploy/systemd/mulin-oa-backend.service`
+8. 启用 `deploy/nginx/mulin-oa.conf`
+9. 配置 HTTPS 并完成回归验证
+
+## 16. 常见问题
 
 ### 15.1 后端无法启动
 
@@ -323,7 +350,7 @@ sudo certbot --nginx -d oa.example.com
 - Nginx 是否转发了 `/uploads/`
 - 文件权限是否正确
 
-## 16. 后续优化建议
+## 17. 后续优化建议
 
 - 将后端部署改为 Docker 镜像化
 - 将前端发布改为 CI 自动化部署
