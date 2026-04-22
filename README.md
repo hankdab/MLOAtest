@@ -62,10 +62,7 @@ npm install
 npm run dev -- --host 0.0.0.0
 ```
 
-## 访问地址
 
-- 前端首页：[http://127.0.0.1:2026](http://127.0.0.1:2026)
-- 后端健康检查：[http://127.0.0.1:1997/api/health](http://127.0.0.1:1997/api/health)
 
 ## 数据库说明
 
@@ -91,17 +88,4 @@ npm run dev -- --host 0.0.0.0
 - `deploy/systemd/mulin-oa-backend.service`
 - `web-admin/.env.production.example`
 
-## 推送到 GitHub
 
-如果你已经在 GitHub 上创建了空仓库，可以直接执行：
-
-```powershell
-git init
-git add .
-git commit -m "feat: initialize mulin OA"
-git branch -M main
-git remote add origin <你的 GitHub 仓库地址>
-git push -u origin main
-```
-
-如果你希望我下一步继续帮你，我可以直接把这个目录初始化成 Git 仓库、提交首个 commit，并把待推送状态整理好。
